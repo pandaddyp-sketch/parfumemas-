@@ -1,0 +1,574 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e25"><title>PARFUMEMAS — парфюмерия</title><meta name="description" content="PARFUMEMAS — каталог ароматов. Найди свой аромат."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header><button class="menu" id="menuBtn">☰</button><a class="brand" href="#"><span class="mark">✧</span><span>PARFUME<i>MAS</i><small>THE ART OF FRAGRANCE</small></span></a><button class="lang" id="langBtn">RU</button><button class="bag" id="bagBtn">♧ <b id="count">0</b></button></header>
+<main><section class="hero"><div class="heroText"><small>YOUR SIGNATURE SCENT</small><h1>Найди аромат,<br><em>который — это ты.</em></h1><p>Коллекция ароматов для тех, кто оставляет впечатление.</p><a href="#catalog" class="gold">Открыть каталог ↗</a></div><div class="heroBottle"><div class="orb"></div><div class="flacon"><div class="lid"></div><div class="label">PARFUMEMAS<br><small>EAU DE PARFUM</small></div></div></div></section>
+<section class="feature"><span>✦ ОРИГИНАЛЬНЫЕ НАЗВАНИЯ АРОМАТОВ</span><span>✦ ПОДБОРКА ДЛЯ НЕГО И ДЛЯ НЕЁ</span><span>✦ PARFUMEMAS</span></section>
+<section id="catalog" class="catalog"><div class="heading"><div><small>THE COLLECTION</small><h2>Каталог ароматов</h2><p id="resultCount">Подборка ароматов</p></div><button id="priceBtn" class="outline">Цены и объёмы</button></div>
+<div class="tools"><input id="search" placeholder="Поиск аромата или бренда"><select id="filter"><option value="all">Все ароматы</option><option>Для него</option><option>Для неё</option><option>Унисекс</option></select><select id="sort"><option value="default">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></div>
+<div class="grid" id="grid"></div></section>
+<section class="story"><small>PARFUMEMAS PHILOSOPHY</small><h2>Запоминается не тот,<br><em>кто громче. Аромат.</em></h2><p>Выбери композицию, которая станет частью твоего стиля.</p></section>
+<section class="info"><div><small>HOW TO ORDER</small><h2>Заказ в несколько шагов</h2></div><p>Выбери аромат и объём, добавь его в корзину и отправь заявку. Мы подтвердим наличие и детали доставки.</p></section>
+</main><footer><a class="brand" href="#"><span class="mark">✧</span><span>PARFUME<i>MAS</i><small>THE ART OF FRAGRANCE</small></span></a><p>© 2026 PARFUMEMAS</p></footer>
+<div class="shade" id="shade"></div><aside class="cart" id="cart"><div class="cartHead"><h3>Твоя корзина</h3><button id="x">×</button></div><div id="items" class="items">Корзина пока пуста</div><div class="form"><div class="sum"><span>Итого</span><b id="sum">0 сум</b></div><input id="custName" placeholder="Имя"><input id="custPhone" placeholder="Телефон"><input id="custAddress" placeholder="Адрес доставки"><button class="gold send" id="send">Отправить заказ в Telegram / WhatsApp</button><small>Перед публикацией подключите свои контакты в app.js.</small></div></aside>
+<div class="modal" id="priceModal"><div class="modalBox"><button class="modalX" id="modalX">×</button><small>PRICE LIST</small><h3>Цены и объёмы</h3><div class="priceLine"><span>10 ml</span><b>80 000 – 150 000 сум*</b></div><div class="priceLine"><span>20 ml</span><b>300 000 сум</b></div><div class="priceLine"><span>30 ml</span><b>390 000 сум</b></div><div class="priceLine"><span>50 ml</span><b>600 000 сум</b></div><div class="priceLine"><span>100 ml</span><b>1 050 000 сум</b></div><hr><div class="priceLine"><span>10 × 10 ml</span><b>750 000 сум</b></div><div class="priceLine"><span>5 × 10 ml</span><b>375 000 сум</b></div><div class="priceLine"><span>3 × 30 ml</span><b>900 000 сум</b></div><small>* Цена за 10 ml зависит от выбранного аромата. Уточняйте наличие перед заказом.</small></div></div>
+<script>
+try {
+const products=[
+  {
+    "id": 1,
+    "name": "Acqua di Giò",
+    "brand": "Giorgio Armani",
+    "category": "Для него",
+    "price": 80000
+  },
+  {
+    "id": 2,
+    "name": "Stronger With You",
+    "brand": "Emporio Armani",
+    "category": "Для него",
+    "price": 110000
+  },
+  {
+    "id": 3,
+    "name": "Bleu de Chanel",
+    "brand": "Chanel",
+    "category": "Для него",
+    "price": 150000
+  },
+  {
+    "id": 4,
+    "name": "Allure Homme Sport",
+    "brand": "Chanel",
+    "category": "Для него",
+    "price": 100000
+  },
+  {
+    "id": 5,
+    "name": "Epoque Platinum",
+    "brand": "?",
+    "category": "Унисекс",
+    "price": 100000
+  },
+  {
+    "id": 6,
+    "name": "Tygar",
+    "brand": "Bvlgari",
+    "category": "Унисекс",
+    "price": 120000
+  },
+  {
+    "id": 7,
+    "name": "Dylan Blue",
+    "brand": "Versace",
+    "category": "Для него",
+    "price": 80000
+  },
+  {
+    "id": 8,
+    "name": "Acqua di Giò Profondo",
+    "brand": "Giorgio Armani",
+    "category": "Для него",
+    "price": 110000
+  },
+  {
+    "id": 9,
+    "name": "212 Sexy Men",
+    "brand": "Carolina Herrera",
+    "category": "Для него",
+    "price": 110000
+  },
+  {
+    "id": 10,
+    "name": "212 Men",
+    "brand": "Carolina Herrera",
+    "category": "Для него",
+    "price": 150000
+  },
+  {
+    "id": 11,
+    "name": "Le Male Elixir",
+    "brand": "Jean Paul Gaultier",
+    "category": "Для него",
+    "price": 100000
+  },
+  {
+    "id": 12,
+    "name": "Y Eau de Parfum",
+    "brand": "Yves Saint Laurent",
+    "category": "Для него",
+    "price": 120000
+  },
+  {
+    "id": 13,
+    "name": "Dior Homme Intense",
+    "brand": "Dior",
+    "category": "Для него",
+    "price": 120000
+  },
+  {
+    "id": 14,
+    "name": "Terre d’Hermès",
+    "brand": "Hermès",
+    "category": "Для него",
+    "price": 80000
+  },
+  {
+    "id": 15,
+    "name": "Green Irish Tweed",
+    "brand": "Creed",
+    "category": "Для него",
+    "price": 110000
+  },
+  {
+    "id": 16,
+    "name": "Sauvage",
+    "brand": "Dior",
+    "category": "Для него",
+    "price": 150000
+  },
+  {
+    "id": 17,
+    "name": "Invictus",
+    "brand": "Rabanne",
+    "category": "Для него",
+    "price": 150000
+  },
+  {
+    "id": 18,
+    "name": "Ultra Male",
+    "brand": "Jean Paul Gaultier",
+    "category": "Для него",
+    "price": 100000
+  },
+  {
+    "id": 19,
+    "name": "Boss Bottled",
+    "brand": "Hugo Boss",
+    "category": "Для него",
+    "price": 120000
+  },
+  {
+    "id": 20,
+    "name": "Aventus",
+    "brand": "Creed",
+    "category": "Для него",
+    "price": 80000
+  },
+  {
+    "id": 21,
+    "name": "Man Eau Fraîche",
+    "brand": "Versace",
+    "category": "Для него",
+    "price": 80000
+  },
+  {
+    "id": 22,
+    "name": "Silver Mountain Water",
+    "brand": "Creed",
+    "category": "Унисекс",
+    "price": 110000
+  },
+  {
+    "id": 23,
+    "name": "Spicebomb",
+    "brand": "Viktor&Rolf",
+    "category": "Для него",
+    "price": 150000
+  },
+  {
+    "id": 24,
+    "name": "Elysium",
+    "brand": "Roja Parfums",
+    "category": "Для него",
+    "price": 100000
+  },
+  {
+    "id": 25,
+    "name": "Explorer",
+    "brand": "Montblanc",
+    "category": "Для него",
+    "price": 100000
+  },
+  {
+    "id": 26,
+    "name": "Eros Flame",
+    "brand": "Versace",
+    "category": "Для него",
+    "price": 120000
+  },
+  {
+    "id": 27,
+    "name": "1 Million",
+    "brand": "Rabanne",
+    "category": "Для него",
+    "price": 80000
+  },
+  {
+    "id": 28,
+    "name": "L.12.12 Blanc",
+    "brand": "Lacoste",
+    "category": "Для него",
+    "price": 110000
+  },
+  {
+    "id": 29,
+    "name": "Light Blue Pour Homme",
+    "brand": "Dolce&Gabbana",
+    "category": "Для него",
+    "price": 110000
+  },
+  {
+    "id": 30,
+    "name": "Black Afgano",
+    "brand": "Nasomatto",
+    "category": "Унисекс",
+    "price": 150000
+  },
+  {
+    "id": 31,
+    "name": "Lord George",
+    "brand": "Penhaligon’s",
+    "category": "Для него",
+    "price": 100000
+  },
+  {
+    "id": 32,
+    "name": "Eros",
+    "brand": "Versace",
+    "category": "Для него",
+    "price": 120000
+  },
+  {
+    "id": 33,
+    "name": "My Way",
+    "brand": "Giorgio Armani",
+    "category": "Для неё",
+    "price": 120000
+  },
+  {
+    "id": 34,
+    "name": "Flora Gorgeous Gardenia",
+    "brand": "Gucci",
+    "category": "Для неё",
+    "price": 80000
+  },
+  {
+    "id": 35,
+    "name": "Prada Paradoxe",
+    "brand": "Prada",
+    "category": "Для неё",
+    "price": 110000
+  },
+  {
+    "id": 36,
+    "name": "Pink Molecule 090.09",
+    "brand": "Zarkoperfume",
+    "category": "Унисекс",
+    "price": 150000
+  },
+  {
+    "id": 37,
+    "name": "Good Girl Gone Bad",
+    "brand": "Kilian",
+    "category": "Унисекс",
+    "price": 150000
+  },
+  {
+    "id": 38,
+    "name": "Delina Exclusif",
+    "brand": "Parfums de Marly",
+    "category": "Для неё",
+    "price": 100000
+  },
+  {
+    "id": 39,
+    "name": "Black Opium",
+    "brand": "Yves Saint Laurent",
+    "category": "Для неё",
+    "price": 120000
+  },
+  {
+    "id": 40,
+    "name": "Baccarat Rouge 540",
+    "brand": "Maison Francis Kurkdjian",
+    "category": "Унисекс",
+    "price": 80000
+  },
+  {
+    "id": 41,
+    "name": "Layton Exclusif",
+    "brand": "Parfums de Marly",
+    "category": "Для него",
+    "price": 80000
+  },
+  {
+    "id": 42,
+    "name": "Erba Pura",
+    "brand": "Xerjoff",
+    "category": "Унисекс",
+    "price": 110000
+  },
+  {
+    "id": 43,
+    "name": "Accento",
+    "brand": "Xerjoff",
+    "category": "Унисекс",
+    "price": 150000
+  },
+  {
+    "id": 44,
+    "name": "Naxos",
+    "brand": "Xerjoff",
+    "category": "Унисекс",
+    "price": 100000
+  },
+  {
+    "id": 45,
+    "name": "Mango Skin",
+    "brand": "Vilhelm Parfumerie",
+    "category": "Унисекс",
+    "price": 100000
+  },
+  {
+    "id": 46,
+    "name": "Santal 33",
+    "brand": "Le Labo",
+    "category": "Унисекс",
+    "price": 120000
+  },
+  {
+    "id": 47,
+    "name": "Gypsy Water",
+    "brand": "Byredo",
+    "category": "Унисекс",
+    "price": 80000
+  },
+  {
+    "id": 48,
+    "name": "Fleur Narcotique",
+    "brand": "Ex Nihilo",
+    "category": "Унисекс",
+    "price": 110000
+  },
+  {
+    "id": 49,
+    "name": "Side Effect",
+    "brand": "Initio",
+    "category": "Унисекс",
+    "price": 110000
+  },
+  {
+    "id": 50,
+    "name": "No. 4 Après l’Amour",
+    "brand": "Thomas Kosmala",
+    "category": "Унисекс",
+    "price": 150000
+  },
+  {
+    "id": 51,
+    "name": "Angel’s Share",
+    "brand": "Kilian",
+    "category": "Унисекс",
+    "price": 100000
+  },
+  {
+    "id": 52,
+    "name": "Hacivat",
+    "brand": "Nishane",
+    "category": "Унисекс",
+    "price": 120000
+  },
+  {
+    "id": 53,
+    "name": "E.T.",
+    "brand": "?",
+    "category": "Унисекс",
+    "price": 120000
+  },
+  {
+    "id": 54,
+    "name": "Lost Cherry",
+    "brand": "Tom Ford",
+    "category": "Унисекс",
+    "price": 80000
+  },
+  {
+    "id": 55,
+    "name": "Ombre Leather",
+    "brand": "Tom Ford",
+    "category": "Унисекс",
+    "price": 110000
+  },
+  {
+    "id": 56,
+    "name": "Oud Wood",
+    "brand": "Tom Ford",
+    "category": "Унисекс",
+    "price": 150000
+  },
+  {
+    "id": 57,
+    "name": "Imagination",
+    "brand": "Louis Vuitton",
+    "category": "Для него",
+    "price": 150000
+  },
+  {
+    "id": 58,
+    "name": "Pacific Chill",
+    "brand": "Louis Vuitton",
+    "category": "Унисекс",
+    "price": 100000
+  },
+  {
+    "id": 59,
+    "name": "Symphonium",
+    "brand": "Xerjoff",
+    "category": "Унисекс",
+    "price": 120000
+  },
+  {
+    "id": 60,
+    "name": "Myriad",
+    "brand": "?",
+    "category": "Унисекс",
+    "price": 80000
+  },
+  {
+    "id": 61,
+    "name": "Hedonistic",
+    "brand": "?",
+    "category": "Унисекс",
+    "price": 80000
+  },
+  {
+    "id": 62,
+    "name": "Blonde Amber",
+    "brand": "Clive Christian",
+    "category": "Унисекс",
+    "price": 110000
+  },
+  {
+    "id": 63,
+    "name": "Cactus Garden",
+    "brand": "Louis Vuitton",
+    "category": "Унисекс",
+    "price": 150000
+  },
+  {
+    "id": 64,
+    "name": "Ani",
+    "brand": "Nishane",
+    "category": "Унисекс",
+    "price": 100000
+  },
+  {
+    "id": 65,
+    "name": "Black Phantom",
+    "brand": "Kilian",
+    "category": "Унисекс",
+    "price": 100000
+  },
+  {
+    "id": 66,
+    "name": "Smoking Hot",
+    "brand": "Kilian",
+    "category": "Унисекс",
+    "price": 120000
+  },
+  {
+    "id": 67,
+    "name": "Grand Soir",
+    "brand": "Maison Francis Kurkdjian",
+    "category": "Унисекс",
+    "price": 80000
+  },
+  {
+    "id": 68,
+    "name": "Jazz Club",
+    "brand": "Maison Margiela",
+    "category": "Унисекс",
+    "price": 110000
+  },
+  {
+    "id": 69,
+    "name": "Molecule 02",
+    "brand": "Escentric Molecules",
+    "category": "Унисекс",
+    "price": 110000
+  },
+  {
+    "id": 70,
+    "name": "Red Tobacco",
+    "brand": "Mancera",
+    "category": "Унисекс",
+    "price": 150000
+  },
+  {
+    "id": 71,
+    "name": "Sweet Vanilla",
+    "brand": "Montale",
+    "category": "Унисекс",
+    "price": 100000
+  },
+  {
+    "id": 72,
+    "name": "Born in Roma Uomo",
+    "brand": "Valentino",
+    "category": "Для него",
+    "price": 120000
+  },
+  {
+    "id": 73,
+    "name": "Shaik No. 77",
+    "brand": "Shaik",
+    "category": "Унисекс",
+    "price": 120000
+  },
+  {
+    "id": 74,
+    "name": "Le Beau Le Parfum",
+    "brand": "Jean Paul Gaultier",
+    "category": "Для него",
+    "price": 80000
+  }
+];
+const money=n=>new Intl.NumberFormat("ru-RU").format(n)+" сум";
+let cart=[];
+const grid=document.querySelector("#grid");
+function draw(){
+ let q=document.querySelector("#search").value.toLowerCase(),f=document.querySelector("#filter").value,s=document.querySelector("#sort").value;
+ let a=products.filter(p=>(p.name+" "+p.brand).toLowerCase().includes(q)&&(f==="all"||p.category===f));
+ if(s==="asc")a.sort((x,y)=>x.price-y.price);if(s==="desc")a.sort((x,y)=>y.price-x.price);
+ document.querySelector("#resultCount").textContent=`Найдено ароматов: ${a.length}`;
+ grid.innerHTML=a.map(p=>`<article class="card"><div class="photo" data-code="E${String(p.id).padStart(2,"0")}"><div class="vial" style="filter:hue-rotate(${p.id*31%360}deg)"></div></div><div class="name">${p.name}</div><div class="maker">${p.brand==="?"?"Бренд уточняется":p.brand} · ${p.category.toLowerCase()}</div><div class="cardFoot"><span class="price">${money(p.price)}</span><button class="plus" onclick="add(${p.id})">+</button></div></article>`).join("")||"<p>Ничего не найдено.</p>";
+}
+window.add=id=>{let p=products.find(x=>x.id===id),i=cart.find(x=>x.id===id);i?i.qty++:cart.push({...p,qty:1});drawCart()};
+function drawCart(){document.querySelector("#count").textContent=cart.reduce((n,p)=>n+p.qty,0);document.querySelector("#items").innerHTML=cart.length?cart.map(p=>`<div class="item"><span>${p.name} × ${p.qty}</span><b>${money(p.price*p.qty)}</b><button onclick="removeItem(${p.id})">Убрать</button></div>`).join(""):"Корзина пока пуста";document.querySelector("#sum").textContent=money(cart.reduce((n,p)=>n+p.qty*p.price,0))}
+window.removeItem=id=>{cart=cart.filter(p=>p.id!==id);drawCart()};
+const cartEl=document.querySelector("#cart"),shade=document.querySelector("#shade");
+function openCart(){cartEl.classList.add("open");shade.classList.add("open")}function closeCart(){cartEl.classList.remove("open");shade.classList.remove("open")}
+document.querySelector("#bagBtn").onclick=openCart;document.querySelector("#x").onclick=closeCart;shade.onclick=closeCart;
+["#search","#filter","#sort"].forEach(s=>document.querySelector(s).addEventListener("input",draw));
+document.querySelector("#priceBtn").onclick=()=>document.querySelector("#priceModal").classList.add("open");
+document.querySelector("#modalX").onclick=()=>document.querySelector("#priceModal").classList.remove("open");
+document.querySelector("#priceModal").onclick=e=>{if(e.target.id==="priceModal")e.currentTarget.classList.remove("open")};
+document.querySelector("#send").onclick=async ()=>{
+ if(!cart.length)return alert("Добавьте аромат в корзину.");
+ let n=document.querySelector("#custName").value.trim(),ph=document.querySelector("#custPhone").value.trim(),ad=document.querySelector("#custAddress").value.trim();
+ if(!n||!ph||!ad)return alert("Заполните имя, телефон и адрес.");
+ const msg=`Заказ PARFUMEMAS\n${cart.map(p=>p.name+" × "+p.qty+" — "+money(p.price*p.qty)).join("\n")}\nИтого: ${money(cart.reduce((s,p)=>s+p.qty*p.price,0))}\nИмя: ${n}\nТелефон: ${ph}\nАдрес: ${ad}`;
+ const telegramUsername="iitdoesntmatter";
+ const telegramUrl="https://t.me/"+telegramUsername+"?text="+encodeURIComponent(msg);
+ window.open(telegramUrl,"_blank");
+ alert("Открылся ваш Telegram-чат с подготовленным заказом. Проверьте текст и нажмите «Отправить».");
+
+};
+document.querySelector("#langBtn").onclick=()=>alert("Русская версия. Узбекский перевод можно добавить следующим этапом.");
+document.querySelector("#menuBtn").onclick=()=>document.querySelector("#catalog").scrollIntoView({behavior:"smooth"});
+draw();drawCart();
+} catch (error) {
+  console.error("PARFUMEMAS catalog error:", error);
+  const catalogGrid = document.querySelector("#grid");
+  if (catalogGrid) catalogGrid.innerHTML = "<p style='color:#e7c98b;padding:20px'>Не удалось загрузить каталог. Обновите страницу или свяжитесь с нами.</p>";
+}
+</script></body></html>
