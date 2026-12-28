@@ -63,6 +63,6 @@
   if (!Array.isArray(window.PARFUMEMAS_PRODUCTS)) return;
   for (const product of window.PARFUMEMAS_PRODUCTS) {
     const filename = imageById[product.id];
-    if (filename) product.image = `images/${filename}`;
+   if (filename) product.image = `/${filename}`;
   }
 })();
