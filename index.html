@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -5,23 +6,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080e25">
   <meta name="description" content="PARFUMEMAS — коллекция ароматов. Выбери свой аромат и оформи заказ.">
+
   <title>PARFUMEMAS — The Art of Fragrance</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
+  <!-- ПРАВИЛЬНЫЙ ПОРЯДОК ПОДКЛЮЧЕНИЯ -->
   <script defer src="products.js"></script>
+  <script defer src="image-map.js"></script>
   <script defer src="app.js"></script>
 </head>
+
 <body>
+
 <header class="site-header">
   <button class="icon-btn mobile-menu" id="menuBtn" aria-label="К каталогу">☰</button>
-  <a class="brand" href="#" aria-label="PARFUMEMAS — главная"><span class="brand-mark">✧</span><span>PARFUME<i>MAS</i><small>THE ART OF FRAGRANCE</small></span></a>
-  <nav class="desktop-nav"><a href="#catalog">Каталог</a><a href="#about">О бренде</a><a href="#how">Как заказать</a></nav>
-  <button class="cart-trigger" id="cartBtn" aria-label="Открыть корзину">Корзина <span id="cartCount">0</span></button>
+
+  <a class="brand" href="#" aria-label="PARFUMEMAS — главная">
+    <span class="brand-mark">✧</span>
+    <span>PARFUME<i>MAS</i><small>THE ART OF FRAGRANCE</small></span>
+  </a>
+
+  <nav class="desktop-nav">
+    <a href="#catalog">Каталог</a>
+    <a href="#about">О бренде</a>
+    <a href="#how">Как заказать</a>
+  </nav>
+
+  <button class="cart-trigger" id="cartBtn" aria-label="Открыть корзину">
+    Корзина <span id="cartCount">0</span>
+  </button>
 </header>
 
 <main>
+
   <section class="hero">
     <div class="hero-copy">
       <span class="eyebrow">YOUR SIGNATURE SCENT</span>
@@ -30,61 +52,207 @@
       <a class="gold-btn" href="#catalog">Выбрать аромат <span>↗</span></a>
       <div class="hero-note">АРОМАТ — ЭТО ЧАСТЬ ТВОЕЙ ИСТОРИИ</div>
     </div>
+
     <div class="hero-art" aria-label="Декоративная иллюстрация флакона">
-      <div class="halo halo-one"></div><div class="halo halo-two"></div>
-      <div class="hero-bottle"><div class="bottle-cap"></div><div class="bottle-neck"></div><div class="bottle-label"><b>PARFUMEMAS</b><small>EAU DE PARFUM</small></div></div>
+      <div class="halo halo-one"></div>
+      <div class="halo halo-two"></div>
+      <div class="hero-bottle">
+        <div class="bottle-cap"></div>
+        <div class="bottle-neck"></div>
+        <div class="bottle-label">
+          <b>PARFUMEMAS</b>
+          <small>EAU DE PARFUM</small>
+        </div>
+      </div>
       <span class="art-caption">THE ART OF FRAGRANCE</span>
     </div>
   </section>
 
-  <section class="trust-strip"><span>✦ ПОДБОРКА ДЛЯ НЕГО И ДЛЯ НЕЁ</span><span>✦ 74 АРОМАТА В КАТАЛОГЕ</span><span>✦ PARFUMEMAS</span></section>
+  <section class="trust-strip">
+    <span>✦ ПОДБОРКА ДЛЯ НЕГО И ДЛЯ НЕЁ</span>
+    <span>✦ 74 АРОМАТА В КАТАЛОГЕ</span>
+    <span>✦ PARFUMEMAS</span>
+  </section>
 
   <section class="catalog section" id="catalog">
     <div class="section-heading">
-      <div><span class="eyebrow">THE COLLECTION</span><h2>Каталог ароматов</h2><p id="resultCount">Загружаем коллекцию…</p></div>
+      <div>
+        <span class="eyebrow">THE COLLECTION</span>
+        <h2>Каталог ароматов</h2>
+        <p id="resultCount">Загружаем коллекцию…</p>
+      </div>
       <button class="text-btn" id="priceBtn">Цены и объёмы <span>↗</span></button>
     </div>
+
     <div class="catalog-tools">
-      <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск аромата или бренда…" autocomplete="off"></label>
-      <select id="categoryFilter" aria-label="Категория"><option value="all">Все ароматы</option><option value="Для него">Для него</option><option value="Для неё">Для неё</option><option value="Унисекс">Унисекс</option></select>
-      <select id="sortSelect" aria-label="Сортировка"><option value="default">По популярности</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="az">По названию</option></select>
+      <label class="search-wrap">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Поиск аромата или бренда…" autocomplete="off">
+      </label>
+
+      <select id="categoryFilter" aria-label="Категория">
+        <option value="all">Все ароматы</option>
+        <option value="Для него">Для него</option>
+        <option value="Для неё">Для неё</option>
+        <option value="Унисекс">Унисекс</option>
+      </select>
+
+      <select id="sortSelect" aria-label="Сортировка">
+        <option value="default">По популярности</option>
+        <option value="asc">Сначала дешевле</option>
+        <option value="desc">Сначала дороже</option>
+        <option value="az">По названию</option>
+      </select>
     </div>
-    <div class="active-filter-row"><span id="activeSummary">Все ароматы</span><button id="clearFilters" class="clear-btn">Сбросить фильтры</button></div>
+
+    <div class="active-filter-row">
+      <span id="activeSummary">Все ароматы</span>
+      <button id="clearFilters" class="clear-btn">Сбросить фильтры</button>
+    </div>
+
     <div class="product-grid" id="productGrid" aria-live="polite"></div>
-    <p class="catalog-footnote">Наличие и окончательная стоимость подтверждаются при оформлении заказа.</p>
+
+    <p class="catalog-footnote">
+      Наличие и окончательная стоимость подтверждаются при оформлении заказа.
+    </p>
   </section>
 
-  <section class="manifesto" id="about"><span class="eyebrow">PARFUMEMAS PHILOSOPHY</span><h2>Запоминается не тот,<br><em>кто громче. Аромат.</em></h2><p>Выбери композицию, которая станет частью твоего стиля.</p></section>
+  <section class="manifesto" id="about">
+    <span class="eyebrow">PARFUMEMAS PHILOSOPHY</span>
+    <h2>Запоминается не тот,<br><em>кто громче. Аромат.</em></h2>
+    <p>Выбери композицию, которая станет частью твоего стиля.</p>
+  </section>
 
   <section class="how section" id="how">
-    <div><span class="eyebrow">HOW TO ORDER</span><h2>Заказ в несколько шагов</h2></div>
-    <div class="steps"><article><b>01</b><h3>Выбери аромат</h3><p>Найди любимую композицию в каталоге.</p></article><article><b>02</b><h3>Добавь в корзину</h3><p>Укажи объём и нужное количество.</p></article><article><b>03</b><h3>Отправь заявку</h3><p>Откроется WhatsApp с готовым сообщением. Мы подтвердим заказ.</p></article></div>
+    <div>
+      <span class="eyebrow">HOW TO ORDER</span>
+      <h2>Заказ в несколько шагов</h2>
+    </div>
+
+    <div class="steps">
+      <article>
+        <b>01</b>
+        <h3>Выбери аромат</h3>
+        <p>Найди любимую композицию в каталоге.</p>
+      </article>
+
+      <article>
+        <b>02</b>
+        <h3>Добавь в корзину</h3>
+        <p>Укажи объём и нужное количество.</p>
+      </article>
+
+      <article>
+        <b>03</b>
+        <h3>Отправь заявку</h3>
+        <p>Откроется WhatsApp с готовым сообщением. Мы подтвердим заказ.</p>
+      </article>
+    </div>
   </section>
+
 </main>
 
-<footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">✧</span><span>PARFUME<i>MAS</i><small>THE ART OF FRAGRANCE</small></span></a><div><a href="#catalog">Каталог</a><a href="#how">Как заказать</a></div><p>© <span id="year"></span> PARFUMEMAS</p></footer>
+<footer class="site-footer">
+  <a class="brand" href="#">
+    <span class="brand-mark">✧</span>
+    <span>PARFUME<i>MAS</i><small>THE ART OF FRAGRANCE</small></span>
+  </a>
+
+  <div>
+    <a href="#catalog">Каталог</a>
+    <a href="#how">Как заказать</a>
+  </div>
+
+  <p>© <span id="year"></span> PARFUMEMAS</p>
+</footer>
 
 <div class="overlay" id="overlay"></div>
+
 <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина" aria-hidden="true">
-  <div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2>Твоя корзина</h2></div><button class="close-btn" id="closeCart" aria-label="Закрыть">×</button></div>
+
+  <div class="drawer-head">
+    <div>
+      <span class="eyebrow">YOUR SELECTION</span>
+      <h2>Твоя корзина</h2>
+    </div>
+    <button class="close-btn" id="closeCart" aria-label="Закрыть">×</button>
+  </div>
+
   <div class="cart-items" id="cartItems"></div>
+
   <div class="checkout">
-    <div class="total-line"><span>Итого</span><b id="cartTotal">0 сум</b></div>
+    <div class="total-line">
+      <span>Итого</span>
+      <b id="cartTotal">0 сум</b>
+    </div>
+
     <form id="checkoutForm">
-      <label>Твоё имя<input id="customerName" name="name" required maxlength="80" placeholder="Как к тебе обращаться?"></label>
-      <label>Номер телефона<input id="customerPhone" name="phone" type="tel" required maxlength="30" placeholder="+998 __ ___ __ __"></label>
-      <label>Адрес или район доставки<input id="customerAddress" name="address" maxlength="180" placeholder="Например, Мирзо-Улугбекский район"></label>
-      <label>Комментарий<textarea id="customerComment" name="comment" rows="2" maxlength="300" placeholder="Удобное время, пожелания…"></textarea></label>
-      <button class="gold-btn checkout-btn" type="submit">Оформить через WhatsApp <span>↗</span></button>
-      <p class="privacy-note">Нажимая кнопку, ты открываешь WhatsApp и сам отправляешь подготовленный заказ. Данные не отправляются на сервер сайта.</p>
+      <label>
+        Твоё имя
+        <input id="customerName" name="name" required maxlength="80" placeholder="Как к тебе обращаться?">
+      </label>
+
+      <label>
+        Номер телефона
+        <input id="customerPhone" name="phone" type="tel" required maxlength="30" placeholder="+998 __ ___ __ __">
+      </label>
+
+      <label>
+        Адрес или район доставки
+        <input id="customerAddress" name="address" maxlength="180" placeholder="Например, Мирзо-Улугбекский район">
+      </label>
+
+      <label>
+        Комментарий
+        <textarea id="customerComment" name="comment" rows="2" maxlength="300" placeholder="Удобное время, пожелания…"></textarea>
+      </label>
+
+      <button class="gold-btn checkout-btn" type="submit">
+        Оформить через WhatsApp <span>↗</span>
+      </button>
+
+      <p class="privacy-note">
+        Нажимая кнопку, ты открываешь WhatsApp и сам отправляешь подготовленный заказ. Данные не отправляются на сервер сайта.
+      </p>
+
       <p class="form-error" id="formError" role="alert"></p>
     </form>
   </div>
 </aside>
 
-<div class="modal" id="priceModal" aria-hidden="true"><div class="modal-card"><button class="close-btn modal-close" id="closePrice" aria-label="Закрыть">×</button><span class="eyebrow">PRICE LIST</span><h2>Цены и объёмы</h2><div class="price-row"><span>10 мл</span><b>80 000 – 150 000 сум*</b></div><div class="price-row"><span>20 мл</span><b>300 000 сум</b></div><div class="price-row"><span>30 мл</span><b>390 000 сум</b></div><div class="price-row"><span>50 мл</span><b>600 000 сум</b></div><div class="price-row"><span>100 мл</span><b>1 050 000 сум</b></div><hr><div class="price-row"><span>Набор 10 × 10 мл</span><b>750 000 сум</b></div><div class="price-row"><span>Набор 5 × 10 мл</span><b>375 000 сум</b></div><div class="price-row"><span>Набор 3 × 30 мл</span><b>900 000 сум</b></div><p class="price-note">* Эти значения перенесены из предоставленной версии сайта. Перед публикацией обязательно проверь и подтверди актуальность прайса.</p></div></div>
+<div class="modal" id="priceModal" aria-hidden="true">
+  <div class="modal-card">
+    <button class="close-btn modal-close" id="closePrice" aria-label="Закрыть">×</button>
 
-<div class="modal" id="productModal" aria-hidden="true"><div class="modal-card product-modal-card"><button class="close-btn modal-close" id="closeProduct" aria-label="Закрыть">×</button><div id="productDetails"></div></div></div>
+    <span class="eyebrow">PRICE LIST</span>
+    <h2>Цены и объёмы</h2>
+
+    <div class="price-row"><span>10 мл</span><b>80 000 – 150 000 сум*</b></div>
+    <div class="price-row"><span>20 мл</span><b>300 000 сум</b></div>
+    <div class="price-row"><span>30 мл</span><b>390 000 сум</b></div>
+    <div class="price-row"><span>50 мл</span><b>600 000 сум</b></div>
+    <div class="price-row"><span>100 мл</span><b>1 050 000 сум</b></div>
+
+    <hr>
+
+    <div class="price-row"><span>Набор 10 × 10 мл</span><b>750 000 сум</b></div>
+    <div class="price-row"><span>Набор 5 × 10 мл</span><b>375 000 сум</b></div>
+    <div class="price-row"><span>Набор 3 × 30 мл</span><b>900 000 сум</b></div>
+
+    <p class="price-note">
+      * Эти значения перенесены из предоставленной версии сайта. Перед публикацией обязательно проверь и подтверди актуальность прайса.
+    </p>
+  </div>
+</div>
+
+<div class="modal" id="productModal" aria-hidden="true">
+  <div class="modal-card product-modal-card">
+    <button class="close-btn modal-close" id="closeProduct" aria-label="Закрыть">×</button>
+    <div id="productDetails"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
+
 </body>
 </html>
