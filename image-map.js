@@ -1,0 +1,68 @@
+/* PARFUMEMAS image mapping — load after products.js and before app.js.
+   Unmatched products keep their existing image path and show the site's placeholder if absent. */
+(() => {
+  const imageById = {
+  "1": "acqua-di-gio.png",
+  "2": "stronger-with-you.png",
+  "3": "bleu-de-chanel.png",
+  "4": "allure-homme-sport.png",
+  "6": "bvlgari-tygar.png",
+  "7": "dylan-blue-versace.png",
+  "8": "acqua-di-gio-profondo.png",
+  "9": "212-sexy.png",
+  "10": "212-men.png",
+  "11": "le-male-elixir.png",
+  "12": "ysl-y.png",
+  "13": "dior-homme-intense.png",
+  "14": "terre-d-hermes.png",
+  "15": "creed-green-irish-tweed.png",
+  "16": "dior-sauvage.png",
+  "17": "invictus.png",
+  "18": "ultra-male.png",
+  "20": "creed-aventus.png",
+  "21": "versace-fraiche.png",
+  "23": "spicebomb.png",
+  "24": "roja-elysium.png",
+  "27": "one-million.png",
+  "28": "lacoste-white.png",
+  "29": "light-blue-dg.png",
+  "30": "black-afgano.png",
+  "33": "my-way.png",
+  "34": "gucci-flora.png",
+  "37": "kilian-good-girl.png",
+  "38": "delina-exclusive.png",
+  "40": "baccarat-540.png",
+  "41": "layton-exclusif.png",
+  "42": "erba-pura.png",
+  "43": "accento.png",
+  "44": "naxos-1861.png",
+  "46": "santal-33.png",
+  "47": "gypsy-water.png",
+  "48": "fleur-narcotique.png",
+  "49": "side-effect.png",
+  "50": "thomas-kosmala-no-4.png",
+  "51": "angels-share.png",
+  "52": "hacivat.png",
+  "54": "lost-cherry.png",
+  "55": "ombre-leather.png",
+  "56": "oud-wood.png",
+  "57": "imagination.png",
+  "58": "pacific-chill.png",
+  "59": "symphony.png",
+  "60": "myriad.png",
+  "61": "hedonistic.png",
+  "65": "black-phantom.png",
+  "66": "smoking-hot.png",
+  "67": "grand-soir.png",
+  "68": "jazz-club.png",
+  "69": "molecule-020.png",
+  "72": "born-in-roma.png",
+  "73": "shaikh-77.png",
+  "74": "le-beau.png"
+};
+  if (!Array.isArray(window.PARFUMEMAS_PRODUCTS)) return;
+  for (const product of window.PARFUMEMAS_PRODUCTS) {
+    const filename = imageById[product.id];
+    if (filename) product.image = `images/${filename}`;
+  }
+})();
